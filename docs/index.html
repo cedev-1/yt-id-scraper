@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>yt-id-scraper | Go YouTube ID Extractor</title>
+    <meta name="description" content="A lightweight Go tool and library to extract YouTube Channel IDs from any URL.">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        bg: '#09090b',
+                        card: '#18181b',
+                        border: '#27272a',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-bg text-zinc-100 antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
+
+    <header class="fixed top-0 w-full bg-bg/80 backdrop-blur-md border-b border-border z-50">
+        <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2 font-bold text-lg">
+                <svg class="text-indigo-500" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path
+                        d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z">
+                    </path>
+                    <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="currentColor"></polygon>
+                </svg>
+                <span>yt-id-scraper</span>
+            </div>
+
+            <a href="https://github.com/cedev-1/yt-id-scraper" target="_blank"
+                class="flex items-center gap-2 text-sm font-medium bg-card px-4 py-2 rounded-full border border-border hover:border-zinc-500 transition-colors">
+                <svg height="20" width="20" viewBox="0 0 16 16" fill="currentColor">
+                    <path
+                        d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z">
+                    </path>
+                </svg>
+                GitHub
+            </a>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-6 pt-32 pb-20">
+        <!-- Hero -->
+        <section class="text-center mb-24">
+            <h1
+                class="text-5xl md:text-6xl font-bold tracking-tight mb-6 bg-gradient-to-r from-white to-zinc-400 bg-clip-text text-transparent pb-1">
+                Extract YouTube Channel IDs
+            </h1>
+            <p class="text-xl text-zinc-400 max-w-2xl mx-auto mb-10 leading-relaxed">
+                A lightweight, robust Go tool and library to extract the Channel ID (<code
+                    class="bg-indigo-500/10 text-indigo-300 px-1.5 py-0.5 rounded text-base font-mono">UC...</code>)
+                from any YouTube URL including videos, handles, and short links.
+            </p>
+            <div class="flex justify-center gap-4">
+                <a href="#installation"
+                    class="px-6 py-3 bg-white text-black font-semibold rounded-lg hover:shadow-[0_0_20px_rgba(255,255,255,0.3)] transition-all">Get
+                    Started</a>
+                <a href="#usage"
+                    class="px-6 py-3 bg-card border border-border text-white font-medium rounded-lg hover:border-zinc-500 transition-colors">View
+                    Usage</a>
+            </div>
+        </section>
+
+        <!-- Features -->
+        <section class="grid md:grid-cols-3 gap-6 mb-24">
+            <div
+                class="bg-transparent p-8 rounded-xl border border-white/20 hover:border-indigo-500/50 hover:-translate-y-1 transition-all duration-300">
+                <h3 class="text-lg font-bold mb-3 text-white">🔍 Universal Extraction</h3>
+                <p class="text-zinc-400">Works with Video URLs, Channel URLs, Handles, Custom URLs, and Short links
+                    (youtu.be).</p>
+            </div>
+            <div
+                class="bg-transparent p-8 rounded-xl border border-white/20 hover:border-indigo-500/50 hover:-translate-y-1 transition-all duration-300">
+                <h3 class="text-lg font-bold mb-3 text-white">⚡️ Fast & Lightweight</h3>
+                <p class="text-zinc-400">Written in Go. Minimal dependencies. Scrapes public HTML efficiently.</p>
+            </div>
+            <div
+                class="bg-transparent p-8 rounded-xl border border-white/20 hover:border-indigo-500/50 hover:-translate-y-1 transition-all duration-300">
+                <h3 class="text-lg font-bold mb-3 text-white">📦 Library or CLI</h3>
+                <p class="text-zinc-400">Use it as a standalone command-line tool or import it into your Go projects.
+                </p>
+            </div>
+        </section>
+
+        <!-- Content Grid -->
+        <div class="grid md:grid-cols-[1fr_250px] gap-12">
+
+            <div class="space-y-16">
+                <!-- Installation -->
+                <section id="installation" class="scroll-mt-24">
+                    <h2 class="text-3xl font-bold mb-6 pb-2 border-b border-border">Installation</h2>
+                    <p class="text-zinc-400 mb-6 text-lg">You can install the library via standard Go tools or run it
+                        directly.</p>
+
+                    <div class="space-y-6">
+                        <div>
+                            <h3 class="text-sm font-semibold text-zinc-300 uppercase tracking-wider mb-2">Go Get</h3>
+                            <div
+                                class="bg-[#27272a] p-4 rounded-lg border border-border overflow-x-auto group relative">
+                                <code
+                                    class="font-mono text-sm text-zinc-100">go get github.com/cedev-1/yt-id-scraper</code>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3 class="text-sm font-semibold text-zinc-300 uppercase tracking-wider mb-2">Nix
+                                (Development)</h3>
+                            <div class="bg-[#27272a] p-4 rounded-lg border border-border overflow-x-auto">
+                                <code class="font-mono text-sm text-zinc-100">nix develop</code>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Usage -->
+                <section id="usage" class="scroll-mt-24">
+                    <h2 class="text-3xl font-bold mb-6 pb-2 border-b border-border">Usage</h2>
+
+                    <div class="space-y-8">
+                        <div>
+                            <h3 class="text-xl font-semibold mb-4 text-white">CLI Tool</h3>
+                            <p class="text-zinc-400 mb-4">Build and run the tool to extract an ID from a URL.</p>
+                            <div
+                                class="bg-[#27272a] p-5 rounded-lg border border-border overflow-x-auto font-mono text-sm">
+                                <div class="text-zinc-400 mb-1"># Build</div>
+                                <div class="text-zinc-100 mb-4">go build -o yt-scraper</div>
+
+                                <div class="text-zinc-400 mb-1"># Run</div>
+                                <div class="text-zinc-100 mb-4">./yt-scraper https://www.youtube.com/@YouTube</div>
+
+                                <div class="text-zinc-400 mb-1"># Output</div>
+                                <div class="text-teal-400">UCBR8-60-B28hp2BmDPdntcQ</div>
+                            </div>
+
+                            <p class="text-zinc-400 mt-4 mb-2">Or run quickly without building:</p>
+                            <div class="bg-[#27272a] p-4 rounded-lg border border-border overflow-x-auto">
+                                <code
+                                    class="font-mono text-sm text-zinc-100">go run main.go https://www.youtube.com/watch?v=dQw4w9WgXcQ</code>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3 class="text-xl font-semibold mb-4 text-white">Go Library</h3>
+                            <p class="text-zinc-400 mb-4">Import the package and use <code
+                                    class="bg-indigo-500/10 text-indigo-300 px-1 py-0.5 rounded font-mono text-sm">scraper.GetChannelID</code>.
+                            </p>
+                            <div
+                                class="bg-[#27272a] p-6 rounded-lg border border-border overflow-x-auto text-sm font-mono leading-relaxed">
+                                <span class="text-purple-400">package</span> main
+
+                                <span class="text-purple-400">import</span> (
+                                <span class="text-green-400">"fmt"</span>
+                                <span class="text-green-400">"log"</span>
+                                <span class="text-green-400">"github.com/cedev-1/yt-id-scraper/scraper"</span>
+                                )
+
+                                <span class="text-purple-400">func</span> <span class="text-blue-400">main</span>() {
+                                id, err := scraper.<span class="text-blue-400">GetChannelID</span>(<span
+                                    class="text-green-400">"https://www.youtube.com/@YouTube"</span>)
+                                <span class="text-purple-400">if</span> err != <span class="text-purple-400">nil</span>
+                                {
+                                log.<span class="text-blue-400">Fatal</span>(err)
+                                }
+                                fmt.<span class="text-blue-400">Println</span>(id) <span class="text-zinc-500">//
+                                    UCBR8-60-B28hp2BmDPdntcQ</span>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- How it works -->
+                <section id="how-it-works" class="scroll-mt-24">
+                    <h2 class="text-3xl font-bold mb-6 pb-2 border-b border-border">How it Works</h2>
+                    <p class="text-zinc-400 mb-6">The scraper employs a multi-strategy approach to ensure high
+                        reliability:</p>
+                    <ol
+                        class="space-y-4 text-zinc-400 list-decimal list-inside marker:text-indigo-500 marker:font-bold">
+                        <li>Checks if the URL is already a canonical channel URL.</li>
+                        <li>Fetches the page HTML and looks for the <code
+                                class="bg-zinc-800 px-1.5 py-0.5 rounded text-zinc-200 text-sm font-mono">meta itemprop="channelId"</code>
+                            tag.</li>
+                        <li>Parses the <code
+                                class="bg-zinc-800 px-1.5 py-0.5 rounded text-zinc-200 text-sm font-mono">ytInitialData</code>
+                            JSON blob for the channel ID.</li>
+                        <li>Falls back to canonical link tags if redirects occur.</li>
+                    </ol>
+                </section>
+            </div>
+
+            <!-- Sidebar -->
+            <aside class="hidden md:block">
+                <div class="sticky top-24 pt-4">
+                    <h4 class="font-bold mb-4 text-zinc-100">On this page</h4>
+                    <ul class="space-y-2 text-sm border-l border-zinc-800 pl-4">
+                        <li><a href="#installation"
+                                class="text-zinc-400 hover:text-indigo-400 transition-colors block py-1">Installation</a>
+                        </li>
+                        <li><a href="#usage"
+                                class="text-zinc-400 hover:text-indigo-400 transition-colors block py-1">Usage</a></li>
+                        <li><a href="#how-it-works"
+                                class="text-zinc-400 hover:text-indigo-400 transition-colors block py-1">How it
+                                Works</a></li>
+                    </ul>
+                </div>
+            </aside>
+        </div>
+
+    </main>
+
+    <footer class="border-t border-border mt-20 py-12 bg-bg">
+        <div class="max-w-5xl mx-auto px-6 text-center text-zinc-500 text-sm">
+            <p>&copy; 2025 YouTube ID Scraper. Released under the Apache 2.0 License.</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>
